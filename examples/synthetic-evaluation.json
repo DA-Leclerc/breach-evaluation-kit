@@ -1,0 +1,105 @@
+{
+  "rubricVersion": "public-demo-1.0.0",
+  "profile": "growth",
+  "sources": [
+    {
+      "id": "site-services",
+      "kind": "first_party",
+      "label": "Synthetic company services page",
+      "url": "https://example.com/services",
+      "observedAt": "2026-07-30",
+      "excerpt": "The page names three services but provides no scope, outcomes, or proof."
+    },
+    {
+      "id": "probe-answerability",
+      "kind": "model_probe",
+      "label": "Synthetic answerability probe",
+      "observedAt": "2026-07-30",
+      "excerpt": "Across three runs, the models could name the category but not the differentiator.",
+      "sampleCount": 3
+    },
+    {
+      "id": "buyer-interview",
+      "kind": "first_party",
+      "label": "Synthetic buyer interview",
+      "observedAt": "2026-07-29",
+      "excerpt": "Prospects regularly ask what is included and how long delivery takes."
+    }
+  ],
+  "signals": [
+    {
+      "axis": "offer_clarity",
+      "score": 2,
+      "evidenceIds": ["site-services", "buyer-interview"],
+      "rationale": "Service labels exist, but scope and outcomes are unclear."
+    },
+    {
+      "axis": "answerability",
+      "score": 2,
+      "evidenceIds": ["probe-answerability"],
+      "rationale": "Repeated model probes recovered the category but not the differentiator."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 1,
+      "evidenceIds": ["site-services"],
+      "rationale": "The service page contains claims without supporting proof."
+    },
+    {
+      "axis": "competitive_context",
+      "score": null,
+      "evidenceIds": [],
+      "rationale": "Insufficient data for a defensible comparison."
+    },
+    {
+      "axis": "implementation_readiness",
+      "score": 3,
+      "evidenceIds": ["buyer-interview"],
+      "rationale": "The organization can identify the questions buyers ask."
+    },
+    {
+      "axis": "governance_readiness",
+      "score": 3,
+      "evidenceIds": ["buyer-interview"],
+      "rationale": "A human owner already reviews public claims."
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-offer",
+      "axis": "offer_clarity",
+      "title": "Service scope is difficult to verify",
+      "claim": "The public page names services without defining deliverables or expected outcomes.",
+      "evidenceIds": ["site-services", "buyer-interview"],
+      "evidenceKind": "corroborated",
+      "severity": "high",
+      "confidence": "high",
+      "tier": "strategic",
+      "impact": "high"
+    },
+    {
+      "id": "finding-answerability",
+      "axis": "answerability",
+      "title": "Models miss the differentiator",
+      "claim": "Repeated probes identify the business category but cannot explain why a buyer should choose it.",
+      "evidenceIds": ["probe-answerability", "site-services"],
+      "evidenceKind": "corroborated",
+      "severity": "medium",
+      "confidence": "medium",
+      "tier": "operational",
+      "impact": "high"
+    },
+    {
+      "id": "finding-competition",
+      "axis": "competitive_context",
+      "title": "Competitor pressure needs validation",
+      "claim": "Competitors may present clearer public proof, but no comparative scan was available.",
+      "evidenceIds": [],
+      "evidenceKind": "forecast",
+      "severity": "low",
+      "confidence": "low",
+      "tier": "tactical",
+      "impact": "medium"
+    }
+  ]
+}
